@@ -10,6 +10,12 @@ int main(void)
     const std::unordered_map<char, int> charPos = {{'r', 1}, {'o', 2}, {'y', 3}, {'g', 4}, {'b', 5}, {'v', 6}};
     int within6{1};
     long long jumped{};
+
+    // roygbv -> sort r,v,b,g,y,o for max jumps
+    constexpr std::string_view orderString = "rvbgyo";
+    std::sort(fileContent.begin(), fileContent.end(), [&orderString](const char first, const char second)
+              { return orderString.find(first) < orderString.find(second); });
+
     for (const auto currentIndication : fileContent)
     {
         // [] doesnt work due to const map
