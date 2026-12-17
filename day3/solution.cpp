@@ -3,15 +3,29 @@
 #include <vector>
 #include <print>
 
-size_t getSquares(size_t cornerRow, size_t cornerCol, const std::vector<std::string> &forest)
+int getSquares(size_t cornerRow, size_t cornerCol, const std::vector<std::string> &forest)
 {
-    size_t rowNr = forest.size(), colNr = forest[0].size(), squares{};
+    int rowNr = forest.size(), colNr = forest[0].size(), squares{};
     for (size_t diagRow = cornerRow + 1, diagCol = cornerCol + 1; diagRow < rowNr && diagCol < colNr; diagRow++, diagCol++)
     {
         if (forest[diagRow][diagCol] == '#')
         {
             const auto bottomLeft = forest[diagRow][cornerCol], topRight = forest[cornerRow][diagCol];
             if (bottomLeft == '#' && topRight == '#')
+                squares++;
+        }
+    }
+    return squares;
+}
+
+int getSquaresRotated(int cornerRow, int cornerCol, const std::vector<std::string> &forest)
+{
+    int rowNr = forest.size(), colNr = forest[0].size(), squares{};
+    for (int deltaRow = 0; cornerCol - deltaRow >= 0; deltaRow++)
+    {
+        for (int deltaCol = 1; cornerCol + deltaCol < colNr && cornerRow + deltaCol + deltaRow < rowNr; deltaCol++)
+        {
+            if (forest[cornerRow + deltaCol][cornerCol - deltaRow] == '#' && forest[cornerRow + deltaRow][cornerCol + deltaCol] == '#' && forest[cornerRow + deltaCol + deltaRow][cornerCol + deltaCol - deltaRow] == '#')
                 squares++;
         }
     }
@@ -34,7 +48,7 @@ int main()
         for (size_t col = 0; col < colNr; col++)
         {
             if (forest[row][col] == '#')
-                squares += getSquares(row, col, forest);
+                squares += getSquaresRotated(row, col, forest);
         }
     }
 
