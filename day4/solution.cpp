@@ -2,6 +2,12 @@
 #include <iostream>
 #include <vector>
 
+void trimNewlines(std::string &_string)
+{
+    std::erase(_string, '\n');
+    std::erase(_string, '\r');
+}
+
 size_t getInstructionNr(const std::string &iStream)
 {
     const auto streamSize = iStream.size();
@@ -35,14 +41,10 @@ size_t getInstructionNr(const std::string &iStream)
 int main()
 {
     std::ifstream fileIn{"input.txt"};
-
-    size_t instructions{};
-    for (std::string line; std::getline(fileIn, line);)
-    {
-        instructions += getInstructionNr(line);
-    }
+    std::string barcode = {std::istreambuf_iterator<char>{fileIn}, {}};
+    trimNewlines(barcode);
 
     std::ofstream fileOut{"output.txt"};
-    fileOut << instructions;
+    fileOut << getInstructionNr(barcode);
     return 0;
 }
