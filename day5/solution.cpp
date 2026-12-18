@@ -72,9 +72,9 @@ void processInstruction(size_t &_nr, const std::string &instruction)
 
 void processInstructionsWorker(const std::vector<std::string> &instructions, std::vector<int> &_idx, size_t value, std::unordered_set<size_t> &reachedNrs)
 {
-    if (!_idx.empty())
-        reachedNrs.insert(value);
-    if (_idx.size() == 3)
+    if (value / 10000)
+        return;
+    if (!_idx.empty() && !reachedNrs.insert(value).second)
         return;
     for (int i = 0; i < instructions.size(); i++)
     {
